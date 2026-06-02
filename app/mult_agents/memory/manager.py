@@ -30,11 +30,11 @@ try:
 except Exception:
     psycopg = None
 
-# 使用 langchain-milvus 新包（类名是 Milvus，不是 MilvusVectorStore）
+
 try:
     from langchain_milvus import Milvus as MilvusVectorStore
 except ImportError:
-    # 降级到旧包
+
     from langchain_community.vectorstores import Milvus as MilvusVectorStore
 
 logger = logging.getLogger("mult_agents.memory")

@@ -216,7 +216,7 @@ def calculate_memory_relevance(
     from datetime import datetime
     import math
     
-    # 1. 基础文本相似度（简化版本）
+    # 1. 基础文本相似度
     query_lower = query.lower()
     content_str = str(memory.content).lower()
     

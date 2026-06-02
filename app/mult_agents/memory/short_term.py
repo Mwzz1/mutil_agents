@@ -87,7 +87,6 @@ class ConversationBuffer:
     
     def _update_token_count(self) -> None:
         """更新 token 计数（简化估算）"""
-        # 简单估算：每个字符约 0.5 个 token
         total_chars = sum(len(str(msg.content)) for msg in self.messages)
         self.token_count = total_chars // 2
     
@@ -103,8 +102,7 @@ class ConversationBuffer:
         # 保留最近的消息
         messages_to_summarize = self.messages[:-self.summary_threshold]
         self.messages = self.messages[-self.summary_threshold:]
-        
-        # 生成摘要（简化版本，实际可以调用 LLM）
+
         summary_parts = []
         for msg in messages_to_summarize:
             role = "用户" if isinstance(msg, HumanMessage) else "AI"

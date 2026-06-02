@@ -12,6 +12,9 @@ from abc import ABC
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Union
+import dashscope
+from dashscope import TextEmbedding
+import os
 
 from .base import BaseMemory, MemoryEntry, MemoryType
 
@@ -20,43 +23,44 @@ logger = logging.getLogger("mult_agents.memory")
 
 class BaseLongTermMemory(BaseMemory, ABC):
     """长期记忆基类"""
-    
+
     def __init__(self, memory_type: MemoryType):
         super().__init__(memory_type)
-        self._embedding_dim: Optional[int] = None
-    
+        self._embedding_dim: Optional[int] = 384
+
     def _generate_embedding(self, text: str) -> List[float]:
         """
-        生成文本的向量嵌入（简化版本）
-        
-        实际生产环境应该使用：
-        - DashScope Embeddings
-        - OpenAI Embeddings
-        - 本地模型如 all-MiniLM-L6-v2
-        
+        生成文本的向量嵌入
+
         Args:
             text: 输入文本
-            
+
         Returns:
-            向量嵌入
+            标准化后的向量嵌入 List[float]
         """
-        # 这里使用简单的哈希模拟，实际应该调用 Embedding 模型
-        import hashlib
-        
-        hash_obj = hashlib.md5(text.encode())
-        hash_bytes = hash_obj.digest()
-        
-        # 生成 128 维的伪向量
-        embedding = []
-        for i in range(0, len(hash_bytes), 2):
-            val = (hash_bytes[i] + hash_bytes[i+1] if i+1 < len(hash_bytes) else hash_bytes[i]) / 255.0
-            embedding.append(val)
-        
-        # 扩展到 384 维（与 all-MiniLM-L6-v2 一致）
-        while len(embedding) < 384:
-            embedding.extend(embedding[:384 - len(embedding)])
-        
-        return embedding[:384]
+        if not text or not text.strip():
+            return [0.0] * self._embedding_dim
+
+        try:
+            # 调用 DashScope 文本嵌入接口
+            rsp = TextEmbedding.call(
+                model=TextEmbedding.Models.text_embedding_v2,
+                input=text.strip()[:2048]  # 限制长度，避免超限
+            )
+
+            # 提取向量
+            if rsp.status_code == 200 and rsp.output and rsp.output["embeddings"]:
+                embedding = rsp.output["embeddings"][0]["embedding"]
+                return embedding
+
+            # 异常返回空向量
+            print(f"DashScope 向量生成失败，响应：{rsp}")
+            return [0.0] * self._embedding_dim
+
+        except Exception as e:
+            print(f"生成 Embedding 异常: {str(e)}")
+            # 降级：返回零向量，不影响程序运行
+            return [0.0] * self._embedding_dim
     
     def _calculate_similarity(self, vec1: List[float], vec2: List[float]) -> float:
         """计算余弦相似度"""
@@ -76,8 +80,7 @@ class BaseLongTermMemory(BaseMemory, ABC):
 class SQLiteLongTermMemory(BaseLongTermMemory):
     """
     基于 SQLite 的长期记忆实现
-    
-    适合开发和测试环境，生产环境建议使用 PostgreSQL
+
     """
     
     def __init__(

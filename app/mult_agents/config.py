@@ -80,7 +80,7 @@ class AppConfig:
             raise ValueError(
                 f"缺少 DASHSCOPE_API_KEY 配置，请在 {config_path} 中填写 api_key，或设置环境变量 DASHSCOPE_API_KEY"
             )
-        model = AppConfig._resolve_str(data, "model", "MODEL", "qwen-plus")
+        model = AppConfig._resolve_str(data, "model", "MODEL", )
         thread_id = AppConfig._resolve_str(data, "thread_id", "THREAD_ID", "default")
         user_id = AppConfig._resolve_str(data, "user_id", "USER_ID", "default_user")
         tenant_id = AppConfig._resolve_str(data, "tenant_id", "TENANT_ID", "default_tenant")
@@ -98,12 +98,12 @@ class AppConfig:
         checkpointer_backend = AppConfig._resolve_str(data, "checkpointer_backend", "CHECKPOINTER_BACKEND", "auto").lower()
         enable_milvus = AppConfig._resolve_bool(data, "enable_milvus", "ENABLE_MILVUS", True)
         memory_top_k = AppConfig._resolve_int(data, "memory_top_k", "MEMORY_TOP_K", 6)
-        redis_url = AppConfig._resolve_str(data, "redis_url", "REDIS_URL", "redis://127.0.0.1:6379")
+        redis_url = AppConfig._resolve_str(data, "redis_url", "REDIS_URL", )
         postgres_dsn = AppConfig._resolve_str(
-            data, "postgres_dsn", "POSTGRES_DSN", "postgresql://127.0.0.1:5432/postgres"
+            data, "postgres_dsn", "POSTGRES_DSN",
         )
-        milvus_host = AppConfig._resolve_str(data, "milvus_host", "MILVUS_HOST", "127.0.0.1")
-        milvus_port = AppConfig._resolve_int(data, "milvus_port", "MILVUS_PORT", 19530)
+        milvus_host = AppConfig._resolve_str(data, "milvus_host", "MILVUS_HOST", )
+        milvus_port = AppConfig._resolve_int(data, "milvus_port", "MILVUS_PORT", )
         milvus_collection = AppConfig._resolve_str(data, "milvus_collection", "MILVUS_COLLECTION", "mult_agent_memory")
         return AppConfig(
             api_key=api_key,
@@ -136,7 +136,7 @@ class AppConfig:
         api_key = AppConfig._resolve_str(data, "api_key", "DASHSCOPE_API_KEY", "")
         if not api_key:
             raise ValueError("缺少 DASHSCOPE_API_KEY 环境变量")
-        model = AppConfig._resolve_str(data, "model", "MODEL", "qwen-plus")
+        model = AppConfig._resolve_str(data, "model", "MODEL", )
         thread_id = AppConfig._resolve_str(data, "thread_id", "THREAD_ID", "default")
         user_id = AppConfig._resolve_str(data, "user_id", "USER_ID", "default_user")
         tenant_id = AppConfig._resolve_str(data, "tenant_id", "TENANT_ID", "default_tenant")
@@ -154,12 +154,12 @@ class AppConfig:
         checkpointer_backend = AppConfig._resolve_str(data, "checkpointer_backend", "CHECKPOINTER_BACKEND", "auto").lower()
         enable_milvus = AppConfig._resolve_bool(data, "enable_milvus", "ENABLE_MILVUS", True)
         memory_top_k = AppConfig._resolve_int(data, "memory_top_k", "MEMORY_TOP_K", 6)
-        redis_url = AppConfig._resolve_str(data, "redis_url", "REDIS_URL", "redis://127.0.0.1:6379")
+        redis_url = AppConfig._resolve_str(data, "redis_url", "REDIS_URL", )
         postgres_dsn = AppConfig._resolve_str(
-            data, "postgres_dsn", "POSTGRES_DSN", "postgresql://127.0.0.1:5432/postgres"
+            data, "postgres_dsn", "POSTGRES_DSN"
         )
-        milvus_host = AppConfig._resolve_str(data, "milvus_host", "MILVUS_HOST", "127.0.0.1")
-        milvus_port = AppConfig._resolve_int(data, "milvus_port", "MILVUS_PORT", 19530)
+        milvus_host = AppConfig._resolve_str(data, "milvus_host", "MILVUS_HOST", )
+        milvus_port = AppConfig._resolve_int(data, "milvus_port", "MILVUS_PORT",)
         milvus_collection = AppConfig._resolve_str(data, "milvus_collection", "MILVUS_COLLECTION", "mult_agent_memory")
         return AppConfig(
             api_key=api_key,

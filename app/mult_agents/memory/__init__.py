@@ -7,19 +7,7 @@ Agent 记忆系统模块
 - 语义记忆：用户画像、事实知识
 - 情景记忆：历史任务、执行轨迹
 
-Usage:
-    from mult_agents.memory import MemoryManager
-    
-    memory = MemoryManager()
-    
-    # 短期记忆 - 自动通过 State 管理
-    state["messages"].append(new_message)
-    
-    # 长期记忆 - 显式存储
-    memory.save_semantic(user_id="user_123", key="preference", value={"theme": "dark"})
-    
-    # 检索相关记忆
-    memories = memory.search_episodic(user_id="user_123", query="之前的分析任务")
+
 """
 
 from .base import BaseMemory, MemoryType, MemoryEntry
